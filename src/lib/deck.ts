@@ -1,104 +1,91 @@
-export type Tone = "paper" | "moss" | "gold" | "rust"
-
 export type Slide = {
   id: string
   part: string
   title: string
   line: string
-  image: string
-  search: string | null
-  tone: Tone
+  src: string | null
+  alt: string
 }
 
 export const slides: Slide[] = [
   {
     id: "titre",
-    part: "The Last of Us · Naughty Dog · 2013",
+    part: "Introduction",
     title: "Le monstre entre humanité et animal",
     line: "Comment l'amour et l'attachement transforment-ils Joel en une bête sauvage et impitoyable ?",
-    image: "Fond noir. Le titre, le jeu, la question. Rien d'autre.",
-    search: null,
-    tone: "paper",
+    src: "/slides/01-affiche.jpg",
+    alt: "Affiche de The Last of Us : Ellie de profil, Joel marche derrière elle au soleil.",
   },
   {
-    id: "louve",
+    id: "accroche",
     part: "Accroche",
     title: "Le même geste",
     line: "La première bête est un homme.",
-    image: "Deux images côte à côte. Une louve avec son petit. Joel à genoux, la nuit, Sarah dans ses bras.",
-    search: "louve et louveteau · The Last of Us prologue Sarah",
-    tone: "gold",
+    src: "/slides/02-sarah.jpg",
+    alt: "Joel serre Sarah contre lui, la nuit.",
   },
   {
     id: "survivants",
-    part: "Partie 1 · Le loup blessé",
+    part: "Partie 1",
     title: "On est des survivants.",
     line: "Il ne nie pas la cruauté. Il la renomme.",
-    image: "Joel à Boston. Lumière froide, visage fermé. Pas besoin de montrer l'arme.",
-    search: "The Last of Us Joel Boston",
-    tone: "moss",
+    src: "/slides/03-joel.jpg",
+    alt: "Joel, visage fermé, revolver à la main, dans une ville en ruine.",
   },
   {
     id: "leurre",
-    part: "Partie 1 · Le loup blessé",
+    part: "Partie 1",
     title: "Le leurre",
     line: "« Ce sont les gens normaux qui me font peur. »",
-    image: "Un infecté, de profil. Le champignon se voit. Pas une scène de poursuite.",
-    search: "The Last of Us clicker",
-    tone: "moss",
+    src: "/slides/04-infecte.jpg",
+    alt: "Un infecté, le champignon à la place du visage.",
   },
   {
     id: "pere",
-    part: "Partie 2 · L'éveil",
+    part: "Partie 2",
     title: "Pas ton père",
     line: "« Je ne suis certainement pas ton père. »",
-    image: "Le ranch. Ellie près de la fenêtre, Joel debout. Du vide entre les deux.",
-    search: "The Last of Us ranch Ellie Joel",
-    tone: "gold",
+    src: "/slides/05-ranch.jpg",
+    alt: "La maison du ranch, deux cavaliers devant le porche.",
   },
   {
     id: "girafes",
-    part: "Partie 2 · L'éveil",
+    part: "Partie 2",
     title: "Les girafes",
     line: "« On ne peut pas nier que c'est beau. »",
-    image: "Ellie tend la main. Une girafe baisse la tête, au-dessus de la ville morte.",
-    search: "The Last of Us giraffes",
-    tone: "gold",
+    src: "/slides/06-girafes.jpg",
+    alt: "Ellie caresse une girafe, Joel à côté d'elle, la ville morte derrière.",
   },
   {
     id: "hiver",
-    part: "Partie 3 · La bête",
+    part: "Partie 3",
     title: "Un fou. Et une petite fille.",
     line: "Ce n'est plus la survie. C'est la vengeance.",
-    image: "Joel dans la neige. Le visage seulement. Pas les coups, pas le sang.",
-    search: "The Last of Us Joel winter snow",
-    tone: "rust",
+    src: "/slides/07-hiver.jpg",
+    alt: "Joel avance dans la neige, le visage fermé.",
   },
   {
     id: "hopital",
-    part: "Partie 3 · La bête",
+    part: "Partie 3",
     title: "Le nombre, ou le visage",
     line: "Une seule personne, contre l'humanité entière.",
-    image: "Le couloir de l'hôpital. Néons. Joel de dos. Pas la salle d'opération.",
-    search: "The Last of Us hospital Joel",
-    tone: "rust",
+    src: "/slides/08-hopital.jpg",
+    alt: "Joel, de dos, face au chirurgien. Ellie est sur la table.",
   },
   {
     id: "daccord",
-    part: "Partie 3 · La bête",
+    part: "Partie 3",
     title: "D'accord.",
     line: "Une morale à la taille de son amour.",
-    image: "Ellie sur la colline, au moment où elle hoche la tête. Sinon, le mot seul, en grand.",
-    search: "The Last of Us ending Ellie",
-    tone: "paper",
+    src: null,
+    alt: "",
   },
   {
     id: "fin",
     part: "Conclusion",
     title: "Le monstre se transmet.",
-    line: "Part II. Abby, la fille du chirurgien, réclame le même droit.",
-    image: "Fond noir. Une seule phrase.",
-    search: null,
-    tone: "paper",
+    line: "Part II. Le même droit, un autre visage.",
+    src: "/slides/10-mer.jpg",
+    alt: "Une silhouette seule, de dos, dans une eau sombre.",
   },
 ]

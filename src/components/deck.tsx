@@ -1,23 +1,10 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { slides, type Tone } from "@/lib/deck"
+import { slides } from "@/lib/deck"
 import { cn } from "cn"
+import Image from "next/image"
 import { useEffect, useState } from "react"
-
-const wash: Record<Tone, string> = {
-  paper: "from-paper/15",
-  moss: "from-moss/20",
-  gold: "from-gold/25",
-  rust: "from-rust/25",
-}
-
-const ink: Record<Tone, string> = {
-  paper: "text-paper",
-  moss: "text-moss",
-  gold: "text-gold",
-  rust: "text-rust",
-}
 
 export function Deck() {
   const [index, setIndex] = useState(0)
@@ -44,57 +31,47 @@ export function Deck() {
   }, [total])
 
   return (
-    <main className="relative flex min-h-dvh flex-col">
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent",
-          wash[slide.tone]
-        )}
-      />
-
-      <header className="relative flex items-center justify-between px-5 py-4 sm:px-8">
-        <p className="text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+    <main className="flex min-h-dvh flex-col bg-black text-white">
+      <header className="flex items-center justify-between px-5 py-3 sm:px-8">
+        <p className="text-[11px] tracking-[0.18em] text-white/60 uppercase">
           Entre homme et bête
         </p>
-        <p className="font-serif text-sm tabular-nums text-muted-foreground">
+        <p className="font-serif text-sm tabular-nums text-white/60">
           {index + 1}
           <span className="px-1">/</span>
           {total}
         </p>
       </header>
 
-      <section className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-8 sm:px-8">
-        <p className={cn("text-[11px] tracking-[0.18em] uppercase", ink[slide.tone])}>
-          {slide.part}
-        </p>
-        <h1 className="mt-3 max-w-4xl font-serif text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl">
-          {slide.title}
-        </h1>
-
-        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[1.35fr_0.8fr] lg:gap-8">
-          <figure className="flex min-h-56 flex-col justify-between rounded-3xl bg-card/80 p-6 ring-1 ring-foreground/10 sm:min-h-72 sm:p-8">
-            <p className="text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
-              {slide.search ? "Image à trouver" : "Sur la diapo"}
+      <section className="relative mx-auto flex w-full max-w-6xl flex-1 px-4 pb-3 sm:px-8">
+        <div className="relative min-h-[68vh] w-full overflow-hidden rounded-3xl bg-black">
+          {slide.src ? (
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              priority={index === 0}
+              sizes="(min-width: 1152px) 1152px, 100vw"
+              className="object-contain"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_40%,oklch(0.28_0.02_70),transparent_70%)]" />
+          )}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-5 pt-28 pb-6 sm:px-8 sm:pb-8">
+            <p className="text-[11px] tracking-[0.18em] text-gold uppercase">
+              {slide.part}
             </p>
-            <p className="mt-6 font-serif text-2xl leading-snug sm:text-3xl">
-              {slide.image}
-            </p>
-            {slide.search ? (
-              <p className="mt-6 text-sm text-muted-foreground">
-                Cherche : {slide.search}
-              </p>
-            ) : null}
-          </figure>
-
-          <div className="flex items-end">
-            <p className="font-serif text-2xl leading-snug text-balance sm:text-3xl">
+            <h1 className="mt-2 max-w-4xl font-serif text-4xl leading-[1.02] tracking-tight text-balance sm:text-6xl">
+              {slide.title}
+            </h1>
+            <p className="mt-3 max-w-2xl font-serif text-xl leading-snug text-white/90 text-balance sm:text-2xl">
               {slide.line}
             </p>
           </div>
         </div>
       </section>
 
-      <footer className="relative flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <footer className="flex items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <div className="flex gap-1.5">
           {slides.map((item, itemIndex) => (
             <button
@@ -105,7 +82,7 @@ export function Deck() {
               onClick={() => setIndex(itemIndex)}
               className={cn(
                 "h-1.5 rounded-full transition-all",
-                itemIndex === index ? "w-8 bg-gold" : "w-2 bg-foreground/25"
+                itemIndex === index ? "w-8 bg-gold" : "w-2 bg-white/30"
               )}
             />
           ))}

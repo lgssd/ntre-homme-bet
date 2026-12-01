@@ -1,6 +1,6 @@
 # Entre homme et bête
 
-Diaporama pour un exposé sur *The Last of Us* (Naughty Dog, 2013). Chaque plan montre l’image à chercher et la phrase qui reste à l’écran.
+Diaporama pour un exposé sur *The Last of Us* (Naughty Dog, 2013). Chaque plan montre l’image et la phrase qui reste à l’écran.
 
 ```bash
 npm install
