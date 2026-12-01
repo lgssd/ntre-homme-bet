@@ -13,9 +13,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Entre homme et bête — exposé The Last of Us",
+  title: "Entre homme et bête",
   description:
-    "Conducteur d'oral sur Joel dans The Last of Us : texte à dire, diaporama, entraînement sans notes et questions du jury.",
+    "Diaporama de l'exposé sur Joel dans The Last of Us : les images à trouver et les mots qui restent à l'écran.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
