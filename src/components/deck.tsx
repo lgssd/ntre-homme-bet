@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button"
 import { slides } from "@/lib/deck"
 import { cn } from "cn"
-import Image from "next/image"
 import { useEffect, useState } from "react"
 
 export function Deck() {
@@ -43,29 +42,32 @@ export function Deck() {
         </p>
       </header>
 
-      <section className="relative mx-auto flex w-full max-w-6xl flex-1 px-4 pb-3 sm:px-8">
-        <div className="relative min-h-[68vh] w-full overflow-hidden rounded-3xl bg-black">
+      <section className="relative mx-auto flex w-full max-w-6xl flex-1 items-center justify-center px-4 pb-3 sm:px-8">
+        <div className="relative flex h-[74vh] w-full items-center justify-center overflow-hidden rounded-3xl bg-black">
           {slide.src ? (
-            <Image
+            // Les fichiers sont les originaux. next/image les recompresserait.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               src={slide.src}
               alt={slide.alt}
-              fill
-              priority={index === 0}
-              sizes="(min-width: 1152px) 1152px, 100vw"
-              className="object-contain"
+              className="max-h-full max-w-full object-contain"
             />
           ) : (
-            <div className="absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_40%,oklch(0.28_0.02_70),transparent_70%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_42%,oklch(0.28_0.02_70),transparent_70%)]" />
           )}
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-5 pt-28 pb-6 sm:px-8 sm:pb-8">
+          <div
+            className={cn(
+              "absolute inset-x-0 flex flex-col px-5 sm:px-8",
+              slide.src
+                ? "bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent pt-16 pb-5 sm:pb-6"
+                : "inset-0 items-start justify-end pb-8"
+            )}
+          >
             <p className="text-[11px] tracking-[0.18em] text-gold uppercase">
               {slide.part}
             </p>
-            <h1 className="mt-2 max-w-4xl font-serif text-4xl leading-[1.02] tracking-tight text-balance sm:text-6xl">
-              {slide.title}
-            </h1>
-            <p className="mt-3 max-w-2xl font-serif text-xl leading-snug text-white/90 text-balance sm:text-2xl">
-              {slide.line}
+            <p className="mt-2 max-w-4xl font-serif text-4xl leading-none tracking-tight text-balance sm:text-6xl">
+              {slide.words}
             </p>
           </div>
         </div>
@@ -77,7 +79,7 @@ export function Deck() {
             <button
               key={item.id}
               type="button"
-              aria-label={item.title}
+              aria-label={item.words}
               aria-current={itemIndex === index}
               onClick={() => setIndex(itemIndex)}
               className={cn(
