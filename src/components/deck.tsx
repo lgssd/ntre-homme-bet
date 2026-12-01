@@ -50,7 +50,11 @@ export function Deck() {
             <img
               src={slide.src}
               alt={slide.alt}
-              className="max-h-full max-w-full object-contain"
+              className={cn(
+                slide.fill
+                  ? "absolute inset-0 h-full w-full object-cover"
+                  : "max-h-full max-w-full object-contain"
+              )}
             />
           ) : (
             <div className="absolute inset-0 bg-[radial-gradient(800px_400px_at_50%_42%,oklch(0.28_0.02_70),transparent_70%)]" />
@@ -66,7 +70,7 @@ export function Deck() {
             <p className="text-[11px] tracking-[0.18em] text-gold uppercase">
               {slide.part}
             </p>
-            <p className="mt-2 max-w-4xl font-serif text-4xl leading-none tracking-tight text-balance sm:text-6xl">
+            <p className="mt-1 max-w-3xl font-serif text-xl leading-snug text-balance sm:text-2xl">
               {slide.words}
             </p>
           </div>
