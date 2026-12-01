@@ -69,14 +69,14 @@ export const slides: Slide[] = [
     id: "daccord",
     part: "Partie 3",
     words: "« D'accord. » Sa morale a la taille de son amour.",
-    src: null,
-    alt: "",
+    src: "/slides/09-mer.png",
+    alt: "Une silhouette seule, de dos, dans une eau sombre.",
   },
   {
     id: "fin",
     part: "Conclusion",
     words: "Le monstre ne vient pas du virus. Il se transmet.",
-    src: "/slides/09-mer.png",
-    alt: "Une silhouette seule, de dos, dans une eau sombre.",
+    src: null,
+    alt: "",
   },
 ]
